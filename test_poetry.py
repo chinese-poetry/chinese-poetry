@@ -5,6 +5,8 @@ import sys
 import traceback
 import functools
 
+from loader.data_loader import PlainDataLoader
+
 namespace = locals()
 
 
@@ -41,6 +43,12 @@ def is_book_directory(book):
         if i > u'\u4e00' and i < u'\u9fff':
             return True
     return False
+
+
+def test_songci_loader_skips_author_metadata():
+    paragraphs = PlainDataLoader().body_extractor("songci")
+    assert paragraphs
+    assert all(isinstance(line, str) for line in paragraphs)
 
 
 for path in [i for i in os.listdir('.') if is_book_directory(i)]:
