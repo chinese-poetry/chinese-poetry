@@ -10,6 +10,12 @@ try:               # Python 2
 except NameError:  # Python 3
     pass
 
+
+# ci.db 中《点绛唇》（雨恨云愁）的作者名和小传姓名均缺少“偁”字。
+def author_name(name):
+    return u"王禹偁" if name == u"王禹" else name
+
+
 c = sqlite3.connect('ci.db')
 
 cursor = c.execute("SELECT name, long_desc, short_desc from ciauthor;")
@@ -20,7 +26,7 @@ authors = []
 
 for row in cursor:
     author = OrderedDict(sorted(d.items(), key=lambda t: t[0]))
-    author["name"] = row[0]
+    author["name"] = author_name(row[0])
     author["description"] = row[1]
     author["short_description"] = row[2]
     authors.append(author) 
@@ -37,7 +43,7 @@ cis = []
 for row in cursor:
     ci = OrderedDict(sorted(d.items(), key=lambda t: t[0]))
     ci["rhythmic"] = row[0]
-    ci["author"] = row[1]
+    ci["author"] = author_name(row[1])
     ci["paragraphs"] = row[2].split('\n')
     cis.append(ci) 
 
